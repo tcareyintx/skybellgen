@@ -1,2 +1,2 @@
-homeassistant==2026.10.4
+homeassistant==2026.12.1
 boto3>=1.44.16
