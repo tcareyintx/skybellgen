@@ -1,39 +1,39 @@
-name-template: 'v$RESOLVED_VERSION 🌈'
-tag-template: 'v$RESOLVED_VERSION'
+name-template: "v$RESOLVED_VERSION 🌈"
+tag-template: "v$RESOLVED_VERSION"
 categories:
-  - title: '🚀 Features'
+  - title: "🚀 Features"
     semver-increment: minor
     when:
       labels:
-        - 'feature'
-        - 'enhancement'
-  - title: '🐛 Bug Fixes'
+        - "feature"
+        - "enhancement"
+  - title: "🐛 Bug Fixes"
     when:
       labels:
-        - 'fix'
-        - 'bugfix'
-        - 'bug'
-  - title: '🧰 Maintenance'
+        - "fix"
+        - "bugfix"
+        - "bug"
+  - title: "🧰 Maintenance"
     when:
-      label: 'chore'
-  - title: '📝 Documentation'
+      label: "chore"
+  - title: "📝 Documentation"
     when:
-      label: 'documentation'
-  - title: 'dependencies'
+      label: "documentation"
+  - title: "dependencies"
     when:
       labels:
-        - 'dependencies'
-        - 'build'
-  - type: 'pre-exclude'
+        - "dependencies"
+        - "build"
+  - type: "pre-exclude"
     when:
-      label: 'skip-changelog'
-  - type: 'version-resolver'
-    semver-increment: 'major'
+      label: "skip-changelog"
+  - type: "version-resolver"
+    semver-increment: "major"
     when:
-      label: 'major'
-  - type: 'version-resolver'
-    semver-increment: 'patch'
-change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS'
+      label: "major"
+  - type: "version-resolver"
+    semver-increment: "patch"
+change-template: "- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS"
 # Add # and @ to prevent mentions. Add ` to prevent code blocks.
 change-title-escapes: '\<*_&'
 template: |
