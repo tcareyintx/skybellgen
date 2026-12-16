@@ -16,10 +16,14 @@
     - title: '🧰 Maintenance'
       when:
         label: 'chore'
-	- title: ":package: Dependencies"
-		labels:
-		  - "dependencies"
-		  - "build"
+    - title: '📝 Documentation'
+      when:
+        label: 'documentation'
+    - title: 'dependencies'
+      when:
+        labels:
+          - 'dependencies'
+          - 'build'
     - type: 'pre-exclude'
       when:
         label: 'skip-changelog'
