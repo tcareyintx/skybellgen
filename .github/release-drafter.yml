@@ -1,29 +1,38 @@
-categories:
-  - title: ":boom: Breaking Changes"
-    label: "breaking"
-  - title: ":rocket: Features"
-    label: "enhancement"
-  - title: ":fire: Removals and Deprecations"
-    label: "removal"
-  - title: ":beetle: Fixes"
-    label: "bug"
-  - title: ":racehorse: Performance"
-    label: "performance"
-  - title: ":rotating_light: Testing"
-    label: "testing"
-  - title: ":construction_worker: Continuous Integration"
-    label: "ci"
-  - title: ":books: Documentation"
-    label: "documentation"
-  - title: ":hammer: Refactoring"
-    label: "refactoring"
-  - title: ":lipstick: Style"
-    label: "style"
-  - title: ":package: Dependencies"
-    labels:
-      - "dependencies"
-      - "build"
-template: |
-  ## Changes
+  name-template: 'v$RESOLVED_VERSION 🌈'
+  tag-template: 'v$RESOLVED_VERSION'
+  categories:
+    - title: '🚀 Features'
+      semver-increment: minor
+      when:
+        labels:
+          - 'feature'
+          - 'enhancement'
+    - title: '🐛 Bug Fixes'
+      when:
+        labels:
+          - 'fix'
+          - 'bugfix'
+          - 'bug'
+    - title: '🧰 Maintenance'
+      when:
+        label: 'chore'
+	- title: ":package: Dependencies"
+		labels:
+		  - "dependencies"
+		  - "build"
+    - type: 'pre-exclude'
+      when:
+        label: 'skip-changelog'
+    - type: 'version-resolver'
+      semver-increment: 'major'
+      when:
+        label: 'major'
+    - type: 'version-resolver'
+      semver-increment: 'patch'
+  change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS'
+  # Add # and @ to prevent mentions. Add ` to prevent code blocks.
+  change-title-escapes: '\<*_&'
+  template: |
+    ## Changes
 
-  $CHANGES
+    $CHANGES
