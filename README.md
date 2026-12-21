@@ -385,7 +385,6 @@ The [Advanced Camera Card](https://github.com/dermotduffy/advanced-camera-card) 
 
 - **Live Controls:** PTZ mode is on
 
-
 ## Known limitations
 
 The SkyBell integration exposes many of the capabilities and attributes of the SkyBell doorbell. However, there are capabilities and attributes that are not currently exposed using the integration. For these limitations, the SkyBell app should be used.
