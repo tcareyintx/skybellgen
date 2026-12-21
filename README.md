@@ -7,7 +7,7 @@
 [![pre-commit][pre-commit-shield]][pre-commit]
 [![Black][black-shield]][black]
 
-[![hacs][hacs-badge]][hacs]
+[![Marketplace](https://img.shields.io/badge/Marketplace-catalog-blue.svg?style=for-the-badge)](https://www.home-assistant.io/integrations/marketplace/)
 [![Project Maintenance][maintenance-shield]][user_profile]
 
 [![Discord][discord-shield]][discord]
@@ -30,17 +30,14 @@ that implements the [SkyBell cloud API](https://api.skybell.network/docs/). The 
 
 ## Installation
 
-### HACS
+### Marketplace
 
-Installation through [HACS][hacs] is the preferred installation method.
+Installation through Home Assistant Marketplace is the preferred installation method.
 
-[![Open the SkyBellGen integration in HACS][hacs-badge]][hacs-open]
-
-1. Click the button above or go to HACS &rarr; Integrations &rarr; search for
-   "SkyBellGen" &rarr; select it.
-1. Press _DOWNLOAD_.
-1. Select the version (it will auto select the latest) &rarr; press _DOWNLOAD_.
-1. Restart Home Assistant then continue to [the setup section](#setup).
+1. In Home Assistant go to Settings > Marketplace
+2. Search for "SkyBellGen" &rarr; select it.
+3. Press _Install_.
+4. Restart Home Assistant then continue to [the setup section](#setup).
 
 ### Manual Installation
 
@@ -373,6 +370,21 @@ interface: The interface field is an optional string field that, when provided, 
 ### Stop local event server
 
 This service stops the local event server that is used to capture UDP broadcast events from the SkyBell doorbell.
+
+## Advanced Camera Card Integration
+
+The [Advanced Camera Card](https://github.com/dermotduffy/advanced-camera-card) dashboard can be used to provide additional livestream features. The following configuration settings provide livestream camera that can be zoomed/panned and a view that a snapshot:
+
+  - **Camera:** Set to Livestream entity
+
+  - **Live:** Enable Zoomable/Pannable
+
+  - **Live:** Automatically play live cameras - On selection, On browser/tab visibility
+
+  - **Live:** Enable Show still image while the livestream is loading
+
+  - **Live Controls:** PTZ mode is on
+
 
 ## Known limitations
 
