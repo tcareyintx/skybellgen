@@ -7,7 +7,7 @@
 [![pre-commit][pre-commit-shield]][pre-commit]
 [![Black][black-shield]][black]
 
-[![hacs][hacs-badge]][hacs]
+[![Marketplace](https://img.shields.io/badge/Marketplace-catalog-blue.svg?style=for-the-badge)](https://www.home-assistant.io/integrations/marketplace/)
 [![Project Maintenance][maintenance-shield]][user_profile]
 
 [![Discord][discord-shield]][discord]
@@ -30,17 +30,14 @@ that implements the [SkyBell cloud API](https://api.skybell.network/docs/). The 
 
 ## Installation
 
-### HACS
+### Marketplace
 
-Installation through [HACS][hacs] is the preferred installation method.
+Installation through Home Assistant Marketplace is the preferred installation method.
 
-[![Open the SkyBellGen integration in HACS][hacs-badge]][hacs-open]
-
-1. Click the button above or go to HACS &rarr; Integrations &rarr; search for
-   "SkyBellGen" &rarr; select it.
-1. Press _DOWNLOAD_.
-1. Select the version (it will auto select the latest) &rarr; press _DOWNLOAD_.
-1. Restart Home Assistant then continue to [the setup section](#setup).
+1. In Home Assistant go to Settings > Marketplace
+2. Search for "SkyBellGen" &rarr; select it.
+3. Press _Install_.
+4. Restart Home Assistant then continue to [the setup section](#setup).
 
 ### Manual Installation
 
@@ -374,6 +371,20 @@ interface: The interface field is an optional string field that, when provided, 
 
 This service stops the local event server that is used to capture UDP broadcast events from the SkyBell doorbell.
 
+## Advanced Camera Card Integration
+
+The [Advanced Camera Card](https://github.com/dermotduffy/advanced-camera-card) dashboard can be used to provide additional livestream features. The following configuration settings provide livestream camera that can be zoomed/panned and a view that a snapshot:
+
+- **Camera:** Set to Livestream entity
+
+- **Live:** Enable Zoomable/Pannable
+
+- **Live:** Automatically play live cameras - On selection, On browser/tab visibility
+
+- **Live:** Enable Show still image while the livestream is loading
+
+- **Live Controls:** PTZ mode is on
+
 ## Known limitations
 
 The SkyBell integration exposes many of the capabilities and attributes of the SkyBell doorbell. However, there are capabilities and attributes that are not currently exposed using the integration. For these limitations, the SkyBell app should be used.
@@ -456,9 +467,6 @@ The project used the Home Assistant core [SkyBell](https://www.home-assistant.io
 [black-shield]: https://img.shields.io/badge/code%20style-black-000000.svg?style=for-the-badge
 [commits-shield]: https://img.shields.io/github/commit-activity/y/tcareyintx/skybellgen.svg?style=for-the-badge
 [commits]: https://github.com/tcareyintx/skybellgen/commits/main
-[hacs]: https://hacs.xyz/
-[hacs-badge]: https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge
-[hacs-open]: https://my.home-assistant.io/redirect/hacs_repository/?owner=tcareyintx&repository=SkyBellGen&category=integration
 [releases]: https://github.com/tcareyintx/skybellgen/releases
 [discord]: https://discord.gg/Qa5fW2R
 [discord-shield]: https://img.shields.io/discord/330944238910963714.svg?style=for-the-badge

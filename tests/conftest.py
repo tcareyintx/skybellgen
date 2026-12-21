@@ -16,7 +16,7 @@ from aioskybellgen.exceptions import (
 import aioskybellgen.helpers.const as CONST
 from aioskybellgen.helpers.models import LiveStreamConnectionData
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.skybellgen.const import DOMAIN
 
@@ -75,12 +75,6 @@ def get_one_device() -> list[SkybellDevice]:
     device1._activities.append(activity)
     devices.append(device1)
     return devices
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Enable custom integrations by default."""
-    yield
 
 
 # This fixture, when used, will result in calls to save cache to return None.

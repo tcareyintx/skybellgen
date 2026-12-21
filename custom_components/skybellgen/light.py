@@ -7,11 +7,10 @@ from typing import Any, cast
 from aioskybellgen.exceptions import SkybellAccessControlException, SkybellException
 from aioskybellgen.helpers import const as CONST
 from homeassistant.components.light import (
-    ATTR_BRIGHTNESS,
-    ATTR_RGB_COLOR,
     ColorMode,
     LightEntity,
     LightEntityDescription,
+    LightEntityStateAttribute,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
@@ -93,11 +92,11 @@ class SkybellLight(SkybellEntity, LightEntity):
         if current_color is None:
             current_color = DEFAULT_LED_COLOR
 
-        if ATTR_RGB_COLOR in kwargs:
-            current_color = kwargs[ATTR_RGB_COLOR]
+        if LightEntityStateAttribute.RGB_COLOR in kwargs:
+            current_color = kwargs[LightEntityStateAttribute.RGB_COLOR]
             if brightness == 0:
                 current_color = None  # pragma: no cover
-        elif ATTR_BRIGHTNESS in kwargs:
+        elif LightEntityStateAttribute.BRIGHTNESS in kwargs:
             return  # pragma: no cover
 
         # Update the adjusted color
