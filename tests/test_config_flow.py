@@ -7,7 +7,7 @@ from aioskybellgen.exceptions import SkybellAuthenticationException
 from homeassistant import config_entries, data_entry_flow
 from homeassistant.const import CONF_PASSWORD
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.skybellgen.const import DOMAIN
 
