@@ -4,7 +4,7 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceEntry
 
-from custom_components.skybellgen.const import DOMAIN
+from custom_components.skybellgen.const import CONF_KEEP_TURN, DOMAIN
 from custom_components.skybellgen.diagnostics import (
     async_get_config_entry_diagnostics,
     async_get_device_diagnostics,
@@ -25,6 +25,13 @@ async def test_diagnostic_config(hass, remove_platforms, bypass_get_devices):
     dd = data[DEVICE_ID]
     device = dd["data"]
     assert "REDACTED" in device["account_id"]
+    assert retval["info"]["api"][CONF_KEEP_TURN] is True
+
+    hass.config_entries.async_update_entry(
+        config_entry, options={CONF_KEEP_TURN: False}
+    )
+    retval = await async_get_config_entry_diagnostics(hass, config_entry)
+    assert retval["info"]["api"][CONF_KEEP_TURN] is False
 
 
 async def test_diagnostic_device(hass, remove_platforms, bypass_get_devices):

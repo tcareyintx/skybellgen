@@ -9,7 +9,7 @@ from homeassistant.const import CONF_PASSWORD
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.skybellgen.const import DOMAIN
+from custom_components.skybellgen.const import CONF_KEEP_TURN, DOMAIN
 
 from .const import MOCK_CONFIG, PASSWORD, USER_ID
 
@@ -257,3 +257,36 @@ async def test_step_reconfigure_auth_failure(
 
     assert result["type"] is data_entry_flow.FlowResultType.FORM
     assert result["errors"] == {"base": "invalid_auth"}
+
+
+@pytest.mark.parametrize(
+    ("options", "default"), [({}, True), ({CONF_KEEP_TURN: False}, False)]
+)
+async def test_options_flow(hass, options, default) -> None:
+    """Test the options form, and that saving a change reloads the entry once."""
+    entry = MockConfigEntry(
+        domain=DOMAIN, unique_id=USER_ID, data=MOCK_CONFIG, options=options
+    )
+    entry.add_to_hass(hass)
+    with (
+        patch(
+            "custom_components.skybellgen.async_setup_entry", return_value=True
+        ) as setup,
+        patch("custom_components.skybellgen.async_unload_entry", return_value=True),
+    ):
+        await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+
+        result = await hass.config_entries.options.async_init(entry.entry_id)
+        assert result["type"] == data_entry_flow.FlowResultType.FORM
+        assert result["step_id"] == "init"
+        assert result["data_schema"]({}) == {CONF_KEEP_TURN: default}
+
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"], user_input={CONF_KEEP_TURN: not default}
+        )
+        await hass.async_block_till_done()
+
+    assert result["type"] == data_entry_flow.FlowResultType.CREATE_ENTRY
+    assert entry.options == {CONF_KEEP_TURN: not default}
+    assert setup.call_count == 2

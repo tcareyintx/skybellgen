@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import datetime, timezone
 import logging
 from typing import cast
@@ -41,14 +42,33 @@ from homeassistant.helpers.aiohttp_client import (
 from homeassistant.helpers.entity import EntityDescription
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from sqlalchemy import String
-from webrtc_models import RTCIceCandidateInit
+from webrtc_models import RTCIceCandidateInit, RTCIceServer
 
-from .const import DOMAIN
+from .const import CONF_KEEP_TURN, DEFAULT_KEEP_TURN, DOMAIN
 from .coordinator import SkybellDeviceDataUpdateCoordinator
 from .entity import SkybellEntity
-from .kvs import KVSEndpointData, parse_kvs_response
+from .kvs import KVSEndpointData, parse_kvs_response, stun_urls
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def go2rtc_ice_servers(
+    servers: list[RTCIceServer], keep_turn: bool
+) -> list[RTCIceServer]:
+    """Return copies of HA's ICE servers for go2rtc's side of a viewer connection.
+
+    go2rtc_client rewrites the servers it sends, so go2rtc always gets copies and
+    the viewer's own configuration is left as it is. With keep_turn False, the
+    copies hold only the STUN URLs.
+    """
+    if keep_turn:
+        return [replace(server) for server in servers]
+    return [
+        RTCIceServer(urls=urls)
+        for server in servers
+        if (urls := stun_urls(server.urls))
+    ]
+
 
 CAMERA_TYPES: tuple[CameraEntityDescription, ...] = (
     CameraEntityDescription(
@@ -171,6 +191,12 @@ class SkybellLiveStreamCamera(SkybellCamera):
         self._sessions: dict[str, Go2RtcWsClient] = {}
         self._attr_supported_features = CameraEntityFeature.STREAM
 
+    @property
+    def _keep_turn(self) -> bool:
+        """Return whether go2rtc is given TURN servers as well as STUN."""
+        entry = cast(ConfigEntry, self.coordinator.config_entry)
+        return entry.options.get(CONF_KEEP_TURN, DEFAULT_KEEP_TURN)
+
     async def async_camera_image(
         self, width: int | None = None, height: int | None = None
     ) -> bytes | None:
@@ -229,7 +255,10 @@ class SkybellLiveStreamCamera(SkybellCamera):
 
         ws_client.subscribe(on_messages)
         config = self.async_get_webrtc_client_configuration()
-        await ws_client.send(WebRTCOffer(offer_sdp, config.configuration.ice_servers))
+        ice_servers = go2rtc_ice_servers(
+            config.configuration.ice_servers, self._keep_turn
+        )
+        await ws_client.send(WebRTCOffer(offer_sdp, ice_servers))
 
     async def async_on_webrtc_candidate(
         self, session_id: str, candidate: RTCIceCandidateInit
@@ -336,7 +365,9 @@ class SkybellLiveStreamCamera(SkybellCamera):
                     "error": repr(exc),
                 },
             ) from exc
-        self._kvs_ep = parse_kvs_response(ls, self._device.device_id)
+        self._kvs_ep = parse_kvs_response(
+            ls, self._device.device_id, keep_turn=self._keep_turn
+        )
 
     async def _async_stop_livestream(self) -> None:
         """Handle stopping the live stream."""

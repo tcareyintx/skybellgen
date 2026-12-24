@@ -36,6 +36,19 @@
       "wrong_account": "[%key:common::config_flow::abort::wrong_account%]"
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Live view",
+        "data": {
+          "keep_turn_for_go2rtc": "Use TURN relays for go2rtc"
+        },
+        "data_description": {
+          "keep_turn_for_go2rtc": "go2rtc makes two connections for a live view: to the doorbell, and to the browser or app viewing it. When on, go2rtc uses all the ICE servers, TURN relays included. Turn it off when Home Assistant and the doorbell are on the same network: go2rtc then uses STUN only and connects directly, which avoids the delay the relays add. The browser or app keeps its TURN relays either way. Applies to every doorbell on this account. Saving reloads the integration; reopen an open livestream to use the new setting."
+        }
+      }
+    }
+  },
   "services": {
     "start_local_event_server": {
       "name": "Start local event server",
