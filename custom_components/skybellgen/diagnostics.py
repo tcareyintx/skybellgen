@@ -13,6 +13,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceEntry
 
 from . import SkybellConfigEntry
+from .const import CONF_KEEP_TURN, DEFAULT_KEEP_TURN
 
 PARALLEL_UPDATES = 1
 
@@ -82,6 +83,9 @@ async def async_get_config_entry_diagnostics(
     api_info["session_refresh_period"] = api.session_refresh_period
     api_info["capture_local_events"] = api.capture_local_events
     api_info["local_event_server_started"] = Skybell._local_event_server is not None
+    api_info[CONF_KEEP_TURN] = config_entry.options.get(
+        CONF_KEEP_TURN, DEFAULT_KEEP_TURN
+    )
     api_info["user"] = api._user
     info["api"] = api_info
 

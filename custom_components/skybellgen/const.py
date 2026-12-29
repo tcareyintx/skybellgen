@@ -19,6 +19,8 @@ from aioskybellgen.helpers.const import (
 )
 
 CONF_USE_LOCAL_SERVER = "use_local_server"
+CONF_KEEP_TURN = "keep_turn_for_go2rtc"
+DEFAULT_KEEP_TURN = True
 DEFAULT_NAME = "SkyBellGen"
 DOMAIN: Final = "skybellgen"
 

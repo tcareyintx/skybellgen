@@ -110,6 +110,12 @@ use local UDP server for event capture:
 
 - description: When checked and the local UDP event server has been started (via a service), you will receive Button Pressed and Motion Detection events locally that are broadcasted by the device.
 
+### Options
+
+Use TURN relays for go2rtc:
+
+- description: On by default. When on, go2rtc is given all the ICE (Interactive Connectivity Establishment) servers, including TURN relays, for both of its livestream connections: to the doorbell, and to the browser or app viewing it. Turn it off when Home Assistant and the doorbell are on the same network; see [The livestream is slow to start or doesn't connect](#the-livestream-is-slow-to-start-or-doesnt-connect). The option applies to every doorbell on the hub. Saving it reloads the integration; close and reopen an open livestream to use the new setting.
+
 ## Data updates {#data-updates}
 
 The SkyBellGen integration fetches data from the device via the SkyBell cloud API every 600 seconds (10 minutes). When enabled, the SkyBellGen integration updates local Button Pressed and Motion detection events every 5 seconds.
@@ -430,6 +436,22 @@ This means the integration has to re-authenticate with the SkyBell cloud.
 ##### Resolution
 
 To resolve this issue, follow the steps in the reauthentication flow. If the password was changed using the SkyBell cloud API or SkyBell app, you can reconfigure the integration and supply the new password before the authentication timeout.
+
+### The livestream is slow to start or doesn't connect
+
+#### Symptom: “The livestream shows the snapshot, then fails or takes a long time to play”
+
+The livestream camera never plays, or plays only after a long delay, while Home Assistant and the doorbell are on the same network.
+
+##### Description
+
+go2rtc, which Home Assistant uses for the livestream, connects to the doorbell, and separately to the browser or app viewing it. When it is given TURN relays, it also tries every relay path, and the relay services refuse paths to addresses on a home network. Those attempts can delay the direct path until the doorbell gives up.
+
+##### Resolution
+
+Turn off **Use TURN relays for go2rtc** in the SkyBellGen hub's options. go2rtc then uses STUN servers only, and connects to the doorbell and to viewers on your network directly. The browser or app keeps its own TURN relays, so viewing from outside your network still works through Home Assistant's remote access. If Home Assistant can't reach the doorbell's network directly (for example, they are on separate networks with no route between them), leave the option on.
+
+A start of 15 to 20 seconds is still normal with the option off, and a viewer can time out before the video arrives. Close and reopen the livestream to try again.
 
 ### I still see a stale device
 

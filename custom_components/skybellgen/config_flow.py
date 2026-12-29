@@ -9,13 +9,19 @@ from typing import Any
 
 from aioskybellgen import Skybell
 from aioskybellgen.exceptions import SkybellAuthenticationException, SkybellException
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlowWithReload,
+)
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
+from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 import probatio
 import voluptuous as vol
 
-from .const import CONF_USE_LOCAL_SERVER, DOMAIN
+from .const import CONF_KEEP_TURN, CONF_USE_LOCAL_SERVER, DEFAULT_KEEP_TURN, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -28,6 +34,12 @@ class SkybellFlowHandler(ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
 
     VERSION = 1
     MINOR_VERSION = 0
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> SkybellOptionsFlow:
+        """Return the options flow."""
+        return SkybellOptionsFlow()
 
     async def async_step_reauth(
         self, entry_data: Mapping[str, Any]
@@ -179,3 +191,28 @@ class SkybellFlowHandler(ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
             msg = "unknown"
         del skybell
         return user_id, msg
+
+
+class SkybellOptionsFlow(OptionsFlowWithReload):
+    """Handle the SkyBell options; saving them reloads the entry."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Manage the options."""
+        if user_input is not None:
+            return self.async_create_entry(data=user_input)
+
+        return self.async_show_form(
+            step_id="init",
+            data_schema=probatio.Schema(
+                {
+                    vol.Required(
+                        CONF_KEEP_TURN,
+                        default=self.config_entry.options.get(
+                            CONF_KEEP_TURN, DEFAULT_KEEP_TURN
+                        ),
+                    ): bool,
+                }
+            ),
+        )
