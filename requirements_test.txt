@@ -1,5 +1,5 @@
 -r requirements_dev.txt
-pytest-homeassistant==2026.12.3
+pytest-homeassistant==2026.12.4
 # camera.py imports HA's go2rtc and camera components, which need these.
 go2rtc-client==0.4.0
 PyTurboJPEG==1.8.3
